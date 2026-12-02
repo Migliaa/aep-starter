@@ -7,16 +7,38 @@ from pathlib import Path
 TAIL_LINES = 60
 
 
+def git_path(directory: Path, option: str) -> Path | None:
+    if not directory.is_dir():
+        return None
+    result = subprocess.run(
+        ["git", "rev-parse", "--path-format=absolute", option],
+        cwd=directory,
+        capture_output=True,
+        encoding="utf-8",
+        check=False,
+    )
+    return Path(result.stdout.strip()).resolve() if result.returncode == 0 else None
+
+
+def active_root(payload_cwd: str | None) -> Path:
+    project = Path(os.environ.get("CLAUDE_PROJECT_DIR") or Path.cwd())
+    directory = Path(payload_cwd or project)
+    repository = git_path(project, "--git-common-dir")
+    if repository is None or git_path(directory, "--git-common-dir") != repository:
+        return project
+    return git_path(directory, "--show-toplevel") or project
+
+
 def main() -> int:
     try:
-        payload = json.load(sys.stdin)
+        payload = json.load(sys.stdin.buffer)
     except json.JSONDecodeError:
         payload = {}
 
     if payload.get("stop_hook_active"):
         return 0
 
-    root = Path(os.environ.get("CLAUDE_PROJECT_DIR") or payload.get("cwd") or Path.cwd())
+    root = active_root(payload.get("cwd"))
 
     status = subprocess.run(
         ["git", "status", "--porcelain"],

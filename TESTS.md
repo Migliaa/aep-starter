@@ -79,12 +79,19 @@ All these tests use throwaway repositories.
 - `test_lint_error_is_blocked` — ruff failure
 - `test_other_file_types_are_ignored` — Markdown is not screened *(edge)*
 
-### P4 — The agent cannot stop with uncommitted changes while the tests fail
+### P4 — The agent cannot stop with uncommitted changes in the active checkout while its tests fail
 
 - `test_stop_is_allowed_with_a_clean_tree` — nothing changed, nothing run
 - `test_stop_is_blocked_by_a_failing_test_in_a_dirty_tree` — the failure is reported
 - `test_stop_is_allowed_when_tests_pass_in_a_dirty_tree` — green tests
 - `test_stop_does_not_loop_when_the_hook_is_already_active` — a second stop attempt passes *(edge)*
+- `test_stop_checks_the_worktree_named_by_the_payload` — a red worktree blocks, whatever the project directory
+- `test_stop_ignores_the_project_directory_when_the_worktree_is_green` — another checkout's failures do not block
+- `test_stop_runs_the_whole_checkout_from_a_subdirectory` — tests outside the current folder still run *(edge)*
+- `test_stop_falls_back_to_the_project_outside_a_repository` — a folder without Git does not skip the check *(edge)*
+- `test_stop_falls_back_to_the_project_when_the_directory_is_gone` — a removed worktree does not crash the hook *(edge)*
+- `test_stop_never_runs_the_tests_of_another_repository` — only checkouts of the project are tested *(edge)*
+- `test_stop_checks_a_worktree_with_a_non_ascii_path` — accented paths are read as UTF-8 *(edge)*
 
 ### P5 — Every registered hook runs with the virtualenv of its checkout, on Windows and POSIX layouts
 
@@ -108,6 +115,9 @@ All these tests use throwaway repositories.
   second without earlier branch switches.
   The worktree check trusts the branch creation record, so a later rebase onto another branch is
   not reported.
+- The Stop hook checks only the checkout containing the session's directory, so a dirty and red
+  checkout left behind is not seen. It runs with the virtualenv of the launch directory, even when
+  the active worktree has its own.
 - `enforce-sdd.py` covers `Edit` and `Write`, not files written by a shell command, and checks that
   spec files exist, not that anyone approved them.
 - Hooks are exercised through their command-line interface and a fake virtualenv; the Claude Code
