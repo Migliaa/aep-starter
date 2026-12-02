@@ -18,7 +18,7 @@ requirement IDs. -->
 
 ## Acceptance Criteria
 
-<!-- 3–5 outcomes at the level of the linked issue, one checkbox each, then a link to
+<!-- 1–3 outcomes at the level of the linked issue, one checkbox each, then a link to
 requirements.md. -->
 
 - [ ]
