@@ -1,0 +1,28 @@
+[project]
+name = "aep-starter"
+version = "0.1.0"
+description = "Project started from the AEP template"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest", "ruff", "mypy"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "BLE", "ERA", "SIM", "FIX", "TD", "UP"]
+
+[tool.mypy]
+strict = true
+warn_unused_ignores = true
+mypy_path = "src"
+packages = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
