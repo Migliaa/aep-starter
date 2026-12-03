@@ -23,7 +23,7 @@ Produce a three-file feature spec. Write no application code.
    - `plan.md`: approach chosen, alternatives rejected and why, module and interface sketch,
      ordered implementation steps, risks, open questions.
    - `requirements.md`: numbered, testable requirements (`R1`, `R2`, ...) and an explicit
-     out-of-scope list. Each requirement states observable behavior, not implementation.
+     out-of-scope list. Each requirement states observable behavior or a real architectural choice, not implementation.
    - `validation.md`: one row per requirement with the exact check that proves it (test name,
      command, or artifact) and the expected result.
 5. **Stop.** Show the three file paths and a summary of the decisions. Ask for approval. Do not
