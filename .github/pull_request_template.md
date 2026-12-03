@@ -12,13 +12,14 @@ requirement IDs. -->
 
 ### Architecture & Key Choices
 
-<!-- 2–4 short bullets, then a link to plan.md. -->
+<!-- 2–4 short bullets, then a link to plan.md. Each bullet is a design decision and its reason,
+clear enough to defend in 30 seconds during review; never a list of changed files. -->
 
 -
 
 ## Acceptance Criteria
 
-<!-- 3–5 outcomes at the level of the linked issue, one checkbox each, then a link to
+<!-- 1–3 outcomes at the level of the linked issue, one checkbox each, then a link to
 requirements.md. -->
 
 - [ ]

@@ -11,7 +11,7 @@ Produce a three-file feature spec. Write no application code.
 
 1. **Check the branch.** Run `git branch --show-current`. If it is `main` or `master`, ask for a
    feature name and run `git switch -c feature/<feature-name>` (kebab-case). A feature from a
-   roadmap milestone starts its name with the milestone, such as `m2b-notes-index`. Stop if the
+   roadmap milestone starts its name with the milestone, such as `m2-notes-index`. Stop if the
    working tree has unrelated uncommitted changes.
 2. **Read the constitution.** Read `specs/mission.md`, `specs/tech-stack.md`, `specs/roadmap.md`.
    If any is missing, stop and tell the user to create the constitution first.
@@ -23,7 +23,7 @@ Produce a three-file feature spec. Write no application code.
    - `plan.md`: approach chosen, alternatives rejected and why, module and interface sketch,
      ordered implementation steps, risks, open questions.
    - `requirements.md`: numbered, testable requirements (`R1`, `R2`, ...) and an explicit
-     out-of-scope list. Each requirement states observable behavior, not implementation.
+     out-of-scope list. Each requirement states observable behavior or a real architectural choice, not implementation.
    - `validation.md`: one row per requirement with the exact check that proves it (test name,
      command, or artifact) and the expected result.
 5. **Stop.** Show the three file paths and a summary of the decisions. Ask for approval. Do not
@@ -34,11 +34,11 @@ Produce a three-file feature spec. Write no application code.
 ## Rules
 
 - Prose stays minimal; every line must change what gets built or tested.
-- Aim for 5–12 requirements per feature spec; group trivial details, such as defaults, parameter
-  validation and variants of one failure, into one requirement, whose validation row names a check
-  for each grouped behavior.
-- If a second subsystem emerges, or more than 12 requirements remain after grouping, stop and
-  propose a separate Issue for the extra scope. Continue once the user has decided the split; if
-  it divides a roadmap milestone, update `specs/roadmap.md` first.
+- Aim for 1–3 requirements, following "Properties and requirements" in `AGENTS.md`. Details such as
+  defaults, parameter validation and variants of one failure are checks in the validation row of the
+  requirement they serve.
+- If the scope seems too large for one coherent PR, such as when a second subsystem emerges,
+  propose the split with its reason and wait for explicit approval; until then the feature stays
+  whole. Record an approved split in `plan.md`, and in `specs/roadmap.md` first if it divides a milestone.
 - Requirements and validation must map one-to-one.
 - Never create files under `src/` or `tests/` in this skill.

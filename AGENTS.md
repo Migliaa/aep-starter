@@ -60,6 +60,21 @@ rule, a mypy setting, a test, or a hook in `.claude/hooks/`, then commit it with
 spec files, via `Edit`/`Write` only (not shell writes). It checks that files exist, not commit or
 approval; one complete feature spec unlocks all later features.
 
+## Properties and requirements
+
+- Each one states observable product behavior or a real architectural choice. Aim for 1–3 per PR.
+- Add none for what is obvious or already guaranteed repository-wide (this file, the data
+  boundaries in `specs/mission.md`, existing properties in `TESTS.md`), unless the PR introduces a
+  new system boundary.
+- The human author must be able to explain and defend each one aloud in review, without relying
+  on implementation trivia.
+
+## Pull request scope
+
+- An atomic PR is one complete, coherent unit of value, not a fragment of it.
+- Never split a feature or milestone into several PRs (such as `M3a`, `M3b`) before proposing the
+  split to the human and getting explicit approval.
+
 ## Review
 
 Before opening a PR, run the `security-reviewer` and `pattern-reviewer` agents. Fill every
