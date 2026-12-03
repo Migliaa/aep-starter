@@ -75,6 +75,17 @@ approval; one complete feature spec unlocks all later features.
 - Never split a feature or milestone into several PRs (such as `M3a`, `M3b`) before proposing the
   split to the human and getting explicit approval.
 
+## Pull request descriptions
+
+- Write for an engineering reviewer or technical interviewer, not as a commit-by-commit debugging
+  log: concise, concrete, scannable in 30 seconds.
+- Key choices are domain decisions, architectural boundaries, design patterns and intentional
+  tradeoffs: why this design and why not the alternative. Implementation trivia (typing stubs,
+  rounding helpers, internal refactors, minor lint fixes) stays in `plan.md` or the diff.
+- Name domain and architecture concepts as the spec does, without vague paraphrases. Never define
+  standard libraries or tools in parentheses.
+- Link the feature's `plan.md` and `requirements.md` for detail instead of repeating it.
+
 ## Review
 
 Before opening a PR, run the `security-reviewer` and `pattern-reviewer` agents. Fill every

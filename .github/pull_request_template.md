@@ -1,5 +1,6 @@
-<!-- Most important first. Keep the body to about 30–40 lines, not counting collapsed <details>
-blocks. Links to specs point to the head commit; drop them if the PR has no feature spec. -->
+<!-- Follow "Pull request descriptions" in AGENTS.md. Most important first. Keep the body to about
+30–40 lines, not counting collapsed <details> blocks. Links to specs point to the head commit; drop
+them if the PR has no feature spec. -->
 
 ## Problem
 
