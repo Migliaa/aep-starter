@@ -34,11 +34,11 @@ Produce a three-file feature spec. Write no application code.
 ## Rules
 
 - Prose stays minimal; every line must change what gets built or tested.
-- Aim for 1–3 requirements, following "Properties and requirements" in `AGENTS.md`. Details such as
+- Aim for 1–3 requirements, following "Pull requests" in `AGENTS.md`. Details such as
   defaults, parameter validation and variants of one failure are checks in the validation row of the
   requirement they serve.
 - If the scope seems too large for one coherent PR, such as when a second subsystem emerges,
-  propose the split with its reason and wait for explicit approval; until then the feature stays
-  whole. Record an approved split in `plan.md`, and in `specs/roadmap.md` first if it divides a milestone.
+  propose the split with its reason, as "Pull requests" in `AGENTS.md` requires. Record an
+  approved split in `plan.md`, and in `specs/roadmap.md` first if it divides a milestone.
 - Requirements and validation must map one-to-one.
 - Never create files under `src/` or `tests/` in this skill.

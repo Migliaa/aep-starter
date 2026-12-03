@@ -30,8 +30,8 @@ Read first: `AGENTS.md`, `specs/mission.md`, `specs/tech-stack.md`, `specs/roadm
   belongs to the current phase of `roadmap.md`.
 - **Feature spec**: each requirement in `requirements.md` is implemented; each check in
   `validation.md` has a test or an artifact; nothing is implemented that no requirement asks for.
-- **Scope**: requirements and `TESTS.md` properties follow "Properties and requirements" in
-  `AGENTS.md`, and the PR follows "Pull request scope". An obvious or duplicated property, or a
+- **Scope**: requirements, `TESTS.md` properties and the PR's scope follow "Pull requests" in
+  `AGENTS.md`. An obvious or duplicated property, or a
   milestone split whose approval neither the spec nor `specs/roadmap.md` records, is medium.
 
 ## Gardening

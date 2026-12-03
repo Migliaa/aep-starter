@@ -39,7 +39,7 @@ flowchart LR
 
 **Reviewers are read-only subagents, and CodeRabbit is a second opinion.** `security-reviewer` and `pattern-reviewer` have no `Edit` or `Write` tool, review only the diff against `main`, and report only findings with a concrete failure scenario, so that a long list of style remarks does not hide the one that blocks the PR. CodeRabbit reads the same `AGENTS.md` and spec files with a different model and configuration, and requests changes on the PR itself.
 
-**Human gates.** A person approves the spec before any code exists, and a person merges. A command the guard blocks is handed to the user to run, not worked around. Tests may not be skipped or deleted to get green, and the same mistake made twice is turned into a ruff rule, a mypy setting, a test or a hook instead of another line of prose.
+**Human gates.** A person approves the spec before any code exists, and a person merges. A command the guard blocks is handed to the user to run, not worked around. Tests may not be skipped or deleted to get green, and the same mistake made twice is turned into a ruff rule, a mypy setting, a test or a hook instead of another line of prose, unless no check can judge it.
 
 **Limits.**
 
