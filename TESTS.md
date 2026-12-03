@@ -5,7 +5,7 @@ Run: `pytest -x -q` · Map check: `python scripts/check_tests_map.py`
 Every test must be named in this file under the property it checks, and every name here must
 exist in the code; the test suite verifies both. A property is a sentence about behavior that
 must stay true, written before the tests that check it. Put a test under an existing property when
-one covers it; `AGENTS.md` ("Properties and requirements") says what deserves a new one.
+one covers it; `AGENTS.md` ("Pull requests") says what deserves a new one.
 
 ## Properties
 
